@@ -96,7 +96,7 @@ class _GameCardState extends State<GameCard> {
                   icon: const Icon(Icons.photo_library),
                   color: AppColors.primaryAccent,
                   onPressed: widget.onShowCGsGallery,
-                  tooltip: 'Ver Galería CGs',
+                  tooltip: 'Ver Galería',
                 ),
               ),
             ),

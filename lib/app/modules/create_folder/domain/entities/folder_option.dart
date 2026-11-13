@@ -8,6 +8,22 @@ class FolderOption {
     this.isSelected          = false, 
     this.hasMultipleContents = false,
   });
+
+  static String? checkIfFolderNameIsDifferentFromTheDefaultNames(String name) {
+    if(name != FolderNames.anime.name &&
+       name != FolderNames.animeH.name &&
+       name != FolderNames.manga.name &&
+       name != FolderNames.mangaH.name &&
+       name != FolderNames.novelaVisual.name &&
+       name != FolderNames.manwha.name &&
+       name != FolderNames.resumen.name &&
+       name != FolderNames.juego.name &&
+       name != ""
+      ) {
+      return name;
+    }
+    return null;
+  }
 }
 
 enum FolderNames {
@@ -16,7 +32,7 @@ enum FolderNames {
   animeH  (name: 'Anime H',),
   manga   (name: 'Manga',),
   mangaH  (name: 'Manga H',),
-  novelaVisual (name: 'Novela visual',),
+  novelaVisual (name: 'Novela Visual',),
   manwha  (name: 'Manwha',),
   resumen (name: 'Resumen',),
   juego   (name: 'Juego',);

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/data/data.models.index.dart';
+import 'package:kaleydo/app/modules/create_folder/domain/entities/folder_option.dart';
 import 'package:kaleydo/app/modules/franchise_detail/data/services/open_folder_service.dart';
 import 'package:kaleydo/app/modules/franchise_detail/utils/franchise_tab_sorter.dart';
 import 'package:kaleydo/app/modules/media_player/views/media_player_view.dart';
@@ -248,4 +249,14 @@ class FranchiseDetailController extends GetxController {
   /// Ordena las pestañas de medios según un orden predefinido
   List<FranchiseMediaType> _sortTabs(List<FranchiseMediaType> tabs) =>
       FranchiseTabSorter.sort(tabs);
+
+
+  /// Obtiene el título adecuado para el elemento de medios actual, 
+  /// considerando si el nombre de la carpeta es diferente de los nombres predeterminados.
+  String getTitleForMediaItem() {
+    String? title = FolderOption.checkIfFolderNameIsDifferentFromTheDefaultNames(
+      gameController.selectedGameItem?.title ?? ""
+    );
+    return title ?? mediaItem.title;
+  }
 }
