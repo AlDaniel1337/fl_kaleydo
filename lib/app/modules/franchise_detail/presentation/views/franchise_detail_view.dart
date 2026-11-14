@@ -127,7 +127,7 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
     );
   }
 
-  /// Vista Principal según el tab activo
+  ///+ Vista Principal según el tab activo
   Widget _buildMainContent(double paginatorSize, BuildContext context) {
     final tab = controller.selectedCategory.value;
     final items = controller.mediaContent[tab] ?? [];
@@ -252,6 +252,7 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
       ),
     );
   }
+  //!+
 }
 
 void _openGalleryModal({

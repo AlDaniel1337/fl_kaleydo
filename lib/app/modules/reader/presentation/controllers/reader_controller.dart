@@ -117,7 +117,7 @@ class ReaderController extends GetxController with WindowManagementMixin, Chapte
       if (targetKey != null && targetKey.currentContext != null) {
         Scrollable.ensureVisible(
           targetKey.currentContext!,
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 100),
           curve: Curves.easeOut,
           alignment: 0.0, // Alinea el tope de la imagen con el tope de la pantalla
         );
@@ -200,6 +200,7 @@ class ReaderController extends GetxController with WindowManagementMixin, Chapte
   //+ CARGA Y GESTIÓN DE DATOS
   /// Escanea y carga las imágenes desde el sistema de archivos para el capítulo actual.
   Future<void> _scanChapterImages() async {
+
     if (!_isChapterInitialized) return;
 
     isLoading.value = true;
@@ -238,7 +239,7 @@ class ReaderController extends GetxController with WindowManagementMixin, Chapte
     if (currentPage.value > 1) {
       isLoadingPosition.value = true; // Mostramos el loader de salto
       
-      Future.delayed(const Duration(milliseconds: 1500), () {
+      Future.delayed(Duration(milliseconds: imagePaths.length * 20), () {
         jumpToPage(currentPage.value);
         
         Future.delayed(const Duration(milliseconds: 300), () {

@@ -9,3 +9,4 @@ export '../game_view/game_card/game_card.dart';
 export '../video_view/season_selector/season_selector.dart';
 export 'resume_banner/resume_banner.dart';
 export '../book_view/book_sub_header/book_sub_header.dart';
+export '../widgets/item_card/item_card.dart';

@@ -67,6 +67,29 @@ class ReaderView extends GetView<ReaderController> {
                   ),
                 ),
               ),
+              
+              //: CONTADOR DE PÁGINAS FLOTANTE
+              Positioned(
+                top: 4,
+                right: 10,
+                child: Obx(
+                  () => AnimatedOpacity(
+                    duration: const Duration(milliseconds: 200),
+                    opacity: controller.isControlsVisible.value ? 0.0 : 1.0,
+                    child: IgnorePointer(
+                      ignoring: !controller.isControlsVisible.value,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.black54,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text('${controller.currentPage.value} / ${controller.imagePaths.length}'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
 
               //: FOOTER INFERIOR FLOTANTE
               Positioned(
