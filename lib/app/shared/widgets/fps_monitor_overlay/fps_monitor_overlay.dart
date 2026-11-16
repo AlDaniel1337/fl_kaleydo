@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// Overlay que muestra las estadísticas de FPS del video y la tasa de refresco del monitor.

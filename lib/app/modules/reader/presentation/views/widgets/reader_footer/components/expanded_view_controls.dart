@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/shared/shared_widgets.index.dart';
 
 /// Controles de vista extendida para el footer del lector.

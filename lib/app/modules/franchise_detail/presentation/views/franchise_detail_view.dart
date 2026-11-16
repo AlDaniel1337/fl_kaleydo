@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
 import 'package:kaleydo/app/data/models/franchise_model.dart';
@@ -27,19 +27,16 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
 
         return Column(
           children: [
-            // 1. Banner Superior con degradado y controles
+            // Banner Superior con degradado y controles
             _buildHeaderBanner(),
 
-            // 2. Selector de Pestañas Dinámicas
+            // Selector de Pestañas Dinámicas
             _buildTabSelector(),
 
-            // 3. Sub-header para Selector de Temporadas de Anime
+            // Sub-header para Selector de Temporadas de Anime
             if (controller.showAnimeSeasonTabs()) _buildSeasonSelector(),
 
-            // 4. Banner de "Continuar"
-            _buildResumeBanner(),
-
-            // 5. Vista de Contenido Dinámica
+            // Vista de Contenido Dinámica
             Expanded(child: _buildMainContent(paginatorSize, context)),
           ],
         );
@@ -170,21 +167,21 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
           ),
           Expanded(
             child: controller.mangaController.isGridView.value
-                ? BookGridView(
-                    items: paginatedChapters,
-                    onTap: (index) {
-                      controller.openReaderForChapter(
-                          controller.mangaChapters, index);
-                    },
-                  )
-                : BookListView(
-                    items: paginatedChapters,
-                    onTap: (index) {
-                      controller.openReaderForChapter(
-                          controller.mangaChapters, index);
-                    },
-                    isBook: false,
-                  ),
+              ? BookGridView(
+                  items: paginatedChapters,
+                  onTap: (index) {
+                    controller.openReaderForChapter(
+                        controller.mangaChapters, index);
+                  },
+                )
+              : BookListView(
+                  items: paginatedChapters,
+                  onTap: (index) {
+                    controller.openReaderForChapter(
+                        controller.mangaChapters, index);
+                  },
+                  isBook: false,
+                ),
           ),
         ],
       );
@@ -227,6 +224,8 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
             controller.filteredAnimeEpisodes, idx
           );
         },
+        imagePath: controller.mediaItem.coverPath,
+        continueWidget: _buildResumeBanner(),
       );
     }
 

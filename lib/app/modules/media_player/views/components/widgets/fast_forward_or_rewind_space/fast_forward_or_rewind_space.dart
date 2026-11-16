@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget que muestra un espacio para adelantar o retroceder el video.
 class FastForwardOrRewindSpace extends StatefulWidget {

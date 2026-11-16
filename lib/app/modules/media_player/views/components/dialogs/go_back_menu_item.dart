@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/modules/media_player/controllers/media_player_controller.dart';
 import 'settings_menu_dialog.dart';
 

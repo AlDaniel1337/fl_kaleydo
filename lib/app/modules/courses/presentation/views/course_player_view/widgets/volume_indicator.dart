@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/modules/courses/presentation/controllers/course_player_controller.dart';
 import 'package:kaleydo/app/modules/courses/presentation/views/course_player_view/widgets/volume_icon_and_text.dart';

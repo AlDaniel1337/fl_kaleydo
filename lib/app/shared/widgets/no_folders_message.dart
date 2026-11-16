@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
 
 /// Widget que muestra un mensaje indicando que no hay carpetas disponibles.

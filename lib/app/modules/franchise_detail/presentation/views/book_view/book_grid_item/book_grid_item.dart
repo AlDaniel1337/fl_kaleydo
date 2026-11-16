@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:kaleydo/app/shared/widgets/hover_zoom.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
 import 'package:kaleydo/app/data/models/franchise_model.dart';

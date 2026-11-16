@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/data/models/franchise_model.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/widgets/components.index.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/game_view/game_card/small_game_card.dart';
@@ -39,7 +39,7 @@ class GameWrapView extends StatelessWidget {
     
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 40,),
+      padding: const EdgeInsets.symmetric(horizontal: 40),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

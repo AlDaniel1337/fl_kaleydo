@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/modules/media_player/views/components/components.index.dart';
 import 'package:kaleydo/app/modules/media_player/views/components/widgets/player_footer_controls/components/media_duration_badge.dart';

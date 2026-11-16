@@ -1,6 +1,6 @@
 // lib/app/global_widgets/cancel_button.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Botón compacto de cancelación estilizado para interrumpir acciones o temporizadores.
 class CancelButton extends StatelessWidget {

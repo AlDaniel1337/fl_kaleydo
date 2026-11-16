@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Clase abstracta estática que sirve como utilidad para calcular y posicionar
 /// menús flotantes (como [showMenu]) sobre los botones del reproductor de medios.

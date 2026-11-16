@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/core/utils/clean_text.dart';
 
 /// Enumeración de los íconos disponibles en la barra lateral de la aplicación.

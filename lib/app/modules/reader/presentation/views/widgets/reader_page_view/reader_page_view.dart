@@ -1,7 +1,7 @@
 // lib/app/modules/reader/views/widgets/reader_page_view.dart
 
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/modules/reader/presentation/controllers/mixins/single_page_management_mixin.dart';
 import 'package:kaleydo/app/modules/reader/presentation/controllers/reader_controller.dart';
 

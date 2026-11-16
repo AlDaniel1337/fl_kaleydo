@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/shared/widgets/dialogs/gallery_modal_dialog/components/image_tile.dart';
 
 /// Widget que muestra un diálogo modal con una galería de imágenes.

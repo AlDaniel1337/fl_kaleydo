@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/modules/media_player/views/components/widgets/episode_card_widget/episode_card_widget.dart';
 
 /// Widget que muestra un banner de navegación para episodios, ya sea el siguiente o el previo.

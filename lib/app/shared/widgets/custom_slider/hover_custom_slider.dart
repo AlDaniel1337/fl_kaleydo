@@ -1,6 +1,6 @@
 // lib/app/modules/media_player/views/widgets/hover_custom_slider.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'custom_slider.dart';
 
 enum ExpansionDirection { left, right, up, down }

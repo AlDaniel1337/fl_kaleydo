@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sección de etiquetas personalizadas
 class CustomTagsSection extends StatelessWidget {

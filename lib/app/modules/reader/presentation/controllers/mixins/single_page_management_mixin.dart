@@ -1,7 +1,7 @@
 // lib/app/modules/reader/views/widgets/reader_page_view/mixins/single_page_management_mixin.dart
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:kaleydo/app/modules/reader/presentation/views/widgets/reader_page_view/reader_page_view.dart';
 

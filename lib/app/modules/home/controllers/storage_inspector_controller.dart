@@ -1,6 +1,6 @@
 // lib/app/modules/main/controllers/storage_inspector_controller.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:kaleydo/app/data/services/pdf_cache_service/pdf_cache_service.dart';

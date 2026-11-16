@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget que representa una opción de configuración con un ícono, un título y un widget final opcional.
 /// 

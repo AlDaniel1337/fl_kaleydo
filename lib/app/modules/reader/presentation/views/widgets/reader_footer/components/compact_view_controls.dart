@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Controles de vista compacta para el footer del lector.
 class CompactViewControls extends StatelessWidget {

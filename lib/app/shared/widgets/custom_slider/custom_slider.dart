@@ -1,6 +1,6 @@
 // lib/app/modules/media_player/views/widgets/custom_slider.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'custom_pill_thumb_shape.dart';
 
 /// Slider estilizado reutilizable con un thumb en forma de cápsula (Pill Shape).

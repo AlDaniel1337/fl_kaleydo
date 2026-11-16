@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/modules/courses/data/models/course_model.dart';
 import 'package:kaleydo/app/modules/courses/data/services/course_notes_service.dart';

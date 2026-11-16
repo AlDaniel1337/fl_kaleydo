@@ -1,5 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScrollWrapper extends StatefulWidget {
   const ScrollWrapper({
@@ -22,25 +23,50 @@ class ScrollWrapper extends StatefulWidget {
 }
 
 class _ScrollWrapperState extends State<ScrollWrapper> {
-  late final ScrollController _internalController;
+  ScrollController? _internalController;
 
-  ScrollController get _effectiveController =>
-      widget.controller ?? _internalController;
-
-  @override
-  void initState() {
-    super.initState();
-    _internalController = ScrollController();
+  ScrollController get _effectiveController {
+    if (widget.controller != null) return widget.controller!;
+    return _internalController ??= ScrollController();
   }
 
   @override
   void dispose() {
-    _internalController.dispose();
+    _internalController?.dispose();
     super.dispose();
+  }
+
+  /// Verifica que el ScrollController esté correctamente adjunto a un widget desplazable.
+  /// Lanza un error en modo debug si no es así.
+  void _verifyControllerAttachment() {
+    // kDebugMode asegura que esta revisión NUNCA se ejecute en la app compilada (release)
+    if (!kDebugMode || !widget.showScrollbar) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (!_effectiveController.hasClients) {
+        final usingExternal = widget.controller != null;
+        throw FlutterError.fromParts([
+          ErrorSummary('ScrollWrapper: El ScrollController no está conectado a ningún widget desplazable.'),
+          ErrorDescription(
+            usingExternal
+                ? 'Pasaste un "controller" externo a ScrollWrapper, pero olvidaste pasárselo también al ListView/GridView hijo.'
+                : 'No pasaste un "controller" a ScrollWrapper, pero el hijo (ListView/GridView) no tiene "primary: true" para tomar el controlador interno.',
+          ),
+          ErrorHint(
+            usingExternal
+                ? 'Solución: Agrega "controller: tuController" en tu ListView o GridView.'
+                : 'Solución: Agrega "primary: true" en tu ListView/GridView, o pasa el mismo ScrollController a ambos.',
+          ),
+        ]);
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    _verifyControllerAttachment();
+
     Widget content = ScrollConfiguration(
       behavior: ScrollConfiguration.of(context).copyWith(
         dragDevices: {

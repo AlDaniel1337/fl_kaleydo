@@ -1,6 +1,6 @@
 // lib/app/modules/reader/views/widgets/reader_header.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
 import 'package:kaleydo/app/modules/reader/presentation/controllers/reader_controller.dart';

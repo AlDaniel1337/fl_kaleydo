@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget que muestra un icono y el porcentaje de volumen actual.
 /// Cambia el icono y el color según si el volumen está apagado, normal o con boost.

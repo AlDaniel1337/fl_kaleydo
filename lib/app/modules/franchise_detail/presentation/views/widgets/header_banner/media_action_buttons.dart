@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/data/services/local_storage_service/library_state_service.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';

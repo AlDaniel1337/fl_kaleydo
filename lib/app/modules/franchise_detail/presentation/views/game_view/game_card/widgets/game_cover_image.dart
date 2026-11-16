@@ -1,7 +1,7 @@
 // lib/app/global_widgets/game_cover_image.dart
 
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Componente para mostrar la carátula o portada de un juego/medio con soporte
 /// para esquinas redondeadas, interacción de toque y manejo de errores de archivo.
