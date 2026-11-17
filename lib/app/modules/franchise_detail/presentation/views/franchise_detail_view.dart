@@ -106,24 +106,6 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
     );
   }
 
-  /// Banner para reanudar el último progreso guardado
-  Widget _buildResumeBanner() {
-    final progress = controller.latestProgress.value;
-    if (progress == null) return const SizedBox.shrink();
-
-    final String title = progress['lastChapterTitle'] ??
-        progress['lastVideoTitle'] ??
-        'Continuar';
-
-    return ResumeBanner(
-      title: title,
-      onResume: () {
-        FocusManager.instance.primaryFocus?.unfocus();
-        controller.resumeLastProgress();
-      },
-    );
-  }
-
   ///+ Vista Principal según el tab activo
   Widget _buildMainContent(double paginatorSize, BuildContext context) {
     final tab = controller.selectedCategory.value;
@@ -216,16 +198,10 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
     //: Anime / Video
     if (tab == FranchiseMediaType.anime) {
       final episodes = controller.filteredAnimeEpisodes;
-      return VideoListView(
-        controller: controller.animeController.animeScrollController,
-        episodes: episodes,
-        onEpisodeTap: (idx) {
-          controller.openPlayerForEpisode(
-            controller.filteredAnimeEpisodes, idx
-          );
-        },
-        imagePath: controller.mediaItem.coverPath,
-        continueWidget: _buildResumeBanner(),
+
+      return _AnimeVideoOption(
+        controller: controller, 
+        episodes: episodes
       );
     }
 
@@ -254,6 +230,41 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
   //!+
 }
 
+class _AnimeVideoOption extends StatelessWidget {
+  const _AnimeVideoOption({
+    required this.controller,
+    required this.episodes,
+  });
+
+  final FranchiseDetailController controller;
+  final List<FranchiseItemModel> episodes;
+
+  @override
+  Widget build(BuildContext context) {
+
+    return FutureBuilder<(String, List<String>)>(
+      future: controller.getSinopsisAndTags(controller.mediaItem.path),
+      builder: (context, snapshot) {
+        final (String sinopsisOrDescription, List<String> tags) = snapshot.data ?? ('', []);
+
+        return VideoListView(
+          controller: controller.animeController.animeScrollController,
+          episodes: episodes,
+          onEpisodeTap: (idx) {
+            controller.openPlayerForEpisode(
+              controller.filteredAnimeEpisodes, idx
+            );
+          },
+          imagePath: controller.mediaItem.coverPath,
+          continueWidget: _buildResumeBanner(controller: controller),
+          sinopsisOrDescription: sinopsisOrDescription == '' ? null : sinopsisOrDescription,
+          tags: tags.isEmpty ? null : tags,
+        );
+      },
+    );
+  }
+}
+
 void _openGalleryModal({
   required BuildContext context,
   required List<String> imageUrls,
@@ -265,3 +276,24 @@ void _openGalleryModal({
     },
   );
 }
+
+
+/// Banner para reanudar el último progreso guardado
+  Widget _buildResumeBanner({
+    required FranchiseDetailController controller,
+  }) {
+    final progress = controller.latestProgress.value;
+    if (progress == null) return const SizedBox.shrink();
+
+    final String title = progress['lastChapterTitle'] ??
+        progress['lastVideoTitle'] ??
+        'Continuar';
+
+    return ResumeBanner(
+      title: title,
+      onResume: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+        controller.resumeLastProgress();
+      },
+    );
+  }

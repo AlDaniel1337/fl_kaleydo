@@ -22,7 +22,8 @@ class FranchiseDetailController extends GetxController {
   // mediante Lazy Find (Solo se inicializan al accederse)
   AnimeTabController get animeController => Get.find<AnimeTabController>();
   MangaTabController get mangaController => Get.find<MangaTabController>();
-  GameTabController  get gameController => Get.find<GameTabController>();
+  GameTabController  get gameController  => Get.find<GameTabController>();
+  ScannerProvider    get scannerProvider => Get.find<ScannerProvider>();
 
   late final MediaItemModel mediaItem;
   bool _isMediaItemInitialized = false;
@@ -258,5 +259,11 @@ class FranchiseDetailController extends GetxController {
       gameController.selectedGameItem?.title ?? ""
     );
     return title ?? mediaItem.title;
+  }
+
+
+  /// Obtiene la sinopsis y las etiquetas de un elemento de medios a partir de su ruta.
+  Future<(String, List<String>)> getSinopsisAndTags(String path) async {
+    return await ScannerProvider.getSinopsisAndTags(path);
   }
 }

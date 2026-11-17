@@ -12,3 +12,4 @@ export './widgets/buttons/countdown_button.dart';
 export './widgets/tags/tags_section.dart';
 export './widgets/tiles/settings_tile.dart';
 export './widgets/scroll_wrapper.dart';
+export './widgets/sinopsis_or_description_info_section.dart';

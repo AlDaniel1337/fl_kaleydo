@@ -11,6 +11,8 @@ class VideoListView extends StatelessWidget {
   final Function(int) onEpisodeTap;
   final String? imagePath;
   final Widget? continueWidget;
+  final List<String>? tags;
+  final String? sinopsisOrDescription;
    
   const VideoListView({
     super.key, 
@@ -19,6 +21,8 @@ class VideoListView extends StatelessWidget {
     required this.onEpisodeTap,
     this.imagePath,
     this.continueWidget,
+    this.tags,
+    this.sinopsisOrDescription,
   });
   
   @override
@@ -39,27 +43,49 @@ class VideoListView extends StatelessWidget {
             ),
       
             Expanded(
-              child: ListView.builder(
-                primary: true,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                itemCount: episodes.length,
-                itemBuilder: (ctx, idx) => Card(
-                  color: AppColors.cardBackground,
-                  margin: const EdgeInsets.only(bottom: 8),
-              
-                  child: ListTile(
-                    leading: const Icon(Icons.play_circle_fill, color: AppColors.primaryAccent),
-                    title: Text(episodes[idx].title, style: const TextStyle(color: AppColors.textPrimary)),
-                    subtitle: Text(episodes[idx].seasonName ?? 'Anime',
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-                    trailing: const Icon(Icons.play_arrow_rounded, color: Colors.white),
-                    onTap: () {
-                      FocusManager.instance.primaryFocus?.unfocus();
-                      onEpisodeTap(idx);
-                    },
+              child: Column(
+                children: [
+
+                  //: Sinopsis
+                  if (sinopsisOrDescription != null) ...[
+                    SinopsisOrDescriptionSection(
+                      sinopsisOrDescription: sinopsisOrDescription!
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+
+                  //: Tags
+                  if (tags != null) ...[
+                    CustomTagsSection(tags: tags!),
+                    const SizedBox(height: 10),
+                  ],
+
+                  //: Lista de episodios
+                  Expanded(
+                    child: ListView.builder(
+                      primary: true,
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      itemCount: episodes.length,
+                      itemBuilder: (ctx, idx) => Card(
+                        color: AppColors.cardBackground,
+                        margin: const EdgeInsets.only(bottom: 8),
+                    
+                        child: ListTile(
+                          leading: const Icon(Icons.play_circle_fill, color: AppColors.primaryAccent),
+                          title: Text(episodes[idx].title, style: const TextStyle(color: AppColors.textPrimary)),
+                          subtitle: Text(episodes[idx].seasonName ?? 'Anime',
+                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                          trailing: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                          onTap: () {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            onEpisodeTap(idx);
+                          },
+                        ),
+                      ),
+                    
+                    ),
                   ),
-                ),
-              
+                ],
               ),
             ),
           ],

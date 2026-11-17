@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/data/models/franchise_model.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/widgets/components.index.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/game_view/game_card/small_game_card.dart';
-import 'package:kaleydo/app/modules/franchise_detail/presentation/views/game_view/game_card/widgets/game_info_section.dart';
 import 'package:kaleydo/app/shared/shared_widgets.index.dart';
 
 class GameWrapView extends StatelessWidget {
@@ -64,7 +63,7 @@ class GameWrapView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (selectedGameItemInfo.isNotEmpty)
-                  GameInfoSection(info: selectedGameItemInfo),
+                  SinopsisOrDescriptionSection(sinopsisOrDescription: selectedGameItemInfo),
 
                 if (selectedGameItemTags.isNotEmpty) ...[
                   const SizedBox(height: 10),

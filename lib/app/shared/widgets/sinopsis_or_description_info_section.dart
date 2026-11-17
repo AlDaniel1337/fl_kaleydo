@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-class GameInfoSection extends StatelessWidget {
-  final String info;
+class SinopsisOrDescriptionSection extends StatelessWidget {
+  final String sinopsisOrDescription;
 
-  const GameInfoSection({super.key, required this.info});
+  const SinopsisOrDescriptionSection({super.key, required this.sinopsisOrDescription});
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +11,7 @@ class GameInfoSection extends StatelessWidget {
       height: 60,
       child: SingleChildScrollView(
         child: Text(
-          info,
+          sinopsisOrDescription,
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
