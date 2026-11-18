@@ -25,7 +25,7 @@ class GameTabController extends GetxController {
     if (item == null) return;
 
     selectedGameItemIndex.value = index;
-    final result = await _extraInfoService.loadExtraData(item.path);
+    final result = await _extraInfoService.loadGameExtraData(item.path);
 
     selectedGameItemInfo.value = result.info;
     selectedGameItemTags.assignAll(result.tags);

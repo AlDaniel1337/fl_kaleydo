@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
-import 'package:kaleydo/app/modules/franchise_detail/presentation/views/game_view/game_card/widgets/cancel_button.dart';
 
 /// Botón ejecutor reutilizable con temporizador integrado.
 class CountdownButton extends StatefulWidget {
@@ -94,7 +93,9 @@ class _CountdownButtonState extends State<CountdownButton> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeInOut,
+
             decoration: BoxDecoration(
+              
               color: isEnabled ? backgroundColor : Colors.grey,
               borderRadius: _borderRadius,
               boxShadow: const [
@@ -105,6 +106,7 @@ class _CountdownButtonState extends State<CountdownButton> {
                 ),
               ],
             ),
+
             child: Material(
               color: Colors.transparent,
               child: InkWell(
@@ -129,10 +131,6 @@ class _CountdownButtonState extends State<CountdownButton> {
             ),
           ),
         ),
-        if (_isCountingDown && widget.showCancelButton) ...[
-          const SizedBox(width: 8),
-          CancelButton(onCancelCountdown: _cancelCountdown),
-        ],
       ],
     );
   }

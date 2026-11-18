@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:math';
+import 'package:kaleydo/app/core/constants/valid_folder_names_constants.dart';
 import 'package:kaleydo/app/core/utils/natural_sort.dart';
+import 'package:kaleydo/app/data/models/franchise_model.dart';
 import 'package:kaleydo/app/modules/franchise_detail/domain/entities/game_extra_info_result.dart';
 
 typedef InfoFileResult = Future<({String info, List<String> tags})>;
@@ -9,23 +11,46 @@ typedef ImageGalleryResult = Future<({List<String> images, List<String> randomIm
 class FranchiseDetailExtraInfoService {
 
   /// Obtener la información extra del juego, incluyendo detalles, etiquetas e imágenes.
-  Future<GameExtraInfoResult> loadExtraData(String itemBasePath) async {
+  Future<ExtraInfo> loadGameExtraData(String itemBasePath) async {
 
     // Revisar si el directorio "extra" existe antes de intentar cargar los datos.
     final extraDir = Directory('$itemBasePath/extra');
     if (!await extraDir.exists()) {
-      return GameExtraInfoResult.empty();
+      return ExtraInfo.empty();
     }
 
     final infoData = await _parseInfoFile(extraDir.path);
     final imageData = await _parseImageGallery(extraDir.path);
 
-    return GameExtraInfoResult(
+    return ExtraInfo(
       info: infoData.info,
       tags: infoData.tags,
       images: imageData.images,
       randomImages: imageData.randomImages,
       hasCGsGallery: imageData.hasCGsGallery,
+    );
+  }
+
+
+
+  /// Obtener la información extra del juego, incluyendo detalles, etiquetas e imágenes.
+  Future<ExtraInfo> loadExtraData(String itemBasePath, FranchiseMediaType tab) async {
+    
+    // Revisar si el directorio "extra" existe antes de intentar cargar los datos.
+    final dirPath = await getTabFolderName(itemBasePath, tab);
+
+    if (dirPath == null) {
+      return ExtraInfo.empty();
+    }
+
+    final infoData = await _parseInfoFile("$dirPath/extra");
+
+    return ExtraInfo(
+      info: infoData.info,
+      tags: infoData.tags,
+      images: const [],
+      randomImages: const [],
+      hasCGsGallery: false,
     );
   }
 
@@ -107,4 +132,26 @@ class FranchiseDetailExtraInfoService {
     return selectedIndices.map((index) => images[index]).toList();
   }
 
+
+  /// Obtiene el nombre de la carpeta correspondiente a la pestaña de medios proporcionada.
+  Future<String?> getTabFolderName(String extraPath, FranchiseMediaType tab) async {
+    switch (tab) {
+      case FranchiseMediaType.manga:
+        return 'Manga';
+      case FranchiseMediaType.libros:
+        return 'Libros';
+      case FranchiseMediaType.anime:
+
+        for(final folderName in ValidFolderNamesConstants.validAnimeFolders) {
+          if (await Directory('$extraPath/$folderName').exists()) {
+            return '$extraPath/$folderName';
+          }
+        }
+        return null;
+      case FranchiseMediaType.resumen:
+        return 'Resumen';
+      default:
+        return null;
+    }
+  }
 }

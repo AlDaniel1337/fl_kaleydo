@@ -1,11 +1,11 @@
-class GameExtraInfoResult {
+class ExtraInfo {
   final String info;
   final List<String> tags;
   final List<String> images;
   final List<String> randomImages;
   final bool hasCGsGallery;
 
-  GameExtraInfoResult({
+  ExtraInfo({
     required this.info,
     required this.tags,
     required this.images,
@@ -13,7 +13,7 @@ class GameExtraInfoResult {
     required this.hasCGsGallery,
   });
 
-  factory GameExtraInfoResult.empty() => GameExtraInfoResult(
+  factory ExtraInfo.empty() => ExtraInfo(
     info: '',
     tags: const [],
     images: const [],

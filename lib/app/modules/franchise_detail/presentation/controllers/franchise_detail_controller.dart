@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:kaleydo/app/modules/franchise_detail/data/services/franchise_detail_extra_info_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/data/data.models.index.dart';
@@ -17,6 +18,8 @@ class FranchiseDetailController extends GetxController {
   
   //: Servicios
   final FranchiseScannerService _scannerService = FranchiseScannerService();
+  final FranchiseDetailExtraInfoService _extraInfoService = FranchiseDetailExtraInfoService();
+
 
   //: Sub-controllers 
   // mediante Lazy Find (Solo se inicializan al accederse)
@@ -263,7 +266,8 @@ class FranchiseDetailController extends GetxController {
 
 
   /// Obtiene la sinopsis y las etiquetas de un elemento de medios a partir de su ruta.
-  Future<(String, List<String>)> getSinopsisAndTags(String path) async {
-    return await ScannerProvider.getSinopsisAndTags(path);
+  Future<(String, List<String>)> getSinopsisAndTags(String path, FranchiseMediaType tab) async {    
+    final extraInfo = await _extraInfoService.loadExtraData(path, tab);
+    return (extraInfo.info, extraInfo.tags);
   }
 }

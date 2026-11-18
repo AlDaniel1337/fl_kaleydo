@@ -200,6 +200,7 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
       final episodes = controller.filteredAnimeEpisodes;
 
       return _AnimeVideoOption(
+        tab: tab,
         controller: controller, 
         episodes: episodes
       );
@@ -234,16 +235,20 @@ class _AnimeVideoOption extends StatelessWidget {
   const _AnimeVideoOption({
     required this.controller,
     required this.episodes,
+    required this.tab,
   });
 
   final FranchiseDetailController controller;
   final List<FranchiseItemModel> episodes;
+  final FranchiseMediaType tab;
 
   @override
   Widget build(BuildContext context) {
 
+    String path = controller.mediaItem.path;
+
     return FutureBuilder<(String, List<String>)>(
-      future: controller.getSinopsisAndTags(controller.mediaItem.path),
+      future: controller.getSinopsisAndTags(path, tab),
       builder: (context, snapshot) {
         final (String sinopsisOrDescription, List<String> tags) = snapshot.data ?? ('', []);
 

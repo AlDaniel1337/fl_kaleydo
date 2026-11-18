@@ -35,57 +35,35 @@ class GameWrapView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) return const SizedBox.shrink();
-    
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
-      child: Row(
+    return ViewLayout(
+      imageWidget: GameCard(
+        game: items[selectedGameItemIndex],
+        isNovel: isNovel,
+        onExecute: onExecute,
+        onShowCGsGallery: onShowCGsGallery,
+        onShowGuide: onShowGuide,
+      ),
+
+      sinopsisOrDescription: selectedGameItemInfo,
+      tags: selectedGameItemTags,
+
+      wrapperWidget: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          
-          //: Tarjeta principal del juego seleccionado
-          SizedBox(
-            width: 280,
-            height: 430,
-            child: GameCard(
-              game: items[selectedGameItemIndex],
+          if (selectedGameItemImages.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _GameImagesGallery(images: selectedGameItemImages),
+          ],
+
+          if (items.length > 1) ...[
+            const SizedBox(height: 10),
+            _MoreGamesSection(
+              items: items,
               isNovel: isNovel,
-              onExecute: onExecute,
-              onShowCGsGallery: onShowCGsGallery,
-              onShowGuide: onShowGuide,
+              onSelectGame: setSelectedGameItem,
             ),
-          ),
-          const SizedBox(width: 20),
-
-          //: Contenido e información adicional
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (selectedGameItemInfo.isNotEmpty)
-                  SinopsisOrDescriptionSection(sinopsisOrDescription: selectedGameItemInfo),
-
-                if (selectedGameItemTags.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  CustomTagsSection(tags: selectedGameItemTags),
-                ],
-
-                if (selectedGameItemImages.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  _GameImagesGallery(images: selectedGameItemImages),
-                ],
-
-                if (items.length > 1) ...[
-                  const SizedBox(height: 15),
-                  _MoreGamesSection(
-                    items: items,
-                    isNovel: isNovel,
-                    onSelectGame: setSelectedGameItem,
-                  ),
-                ],
-              ],
-            ),
-          ),
+          ],
         ],
       ),
     );

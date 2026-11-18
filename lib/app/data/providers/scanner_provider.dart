@@ -113,38 +113,4 @@ class ScannerProvider {
     return null;
   }
   //!+
-
-
-
-  ///+ Obtener sinopsis y tags de un path dado.
-  static Future<(String, List<String>)> getSinopsisAndTags(String path) async {
-
-    String sinopsis = '';
-    List<String> tags = [];
-
-    print('Scanning path: $path');
-
-    return (sinopsis, tags);
-
-    try {
-      final dir = Directory(path);
-
-      final List<FileSystemEntity> entities = await dir.list().toList();
-
-      for (var entity in entities) {
-        if (entity is File) {
-          final fileName = p.basenameWithoutExtension(entity.path).toLowerCase();
-          if (fileName == 'sinopsis' || fileName == 'description') {
-            sinopsis = await entity.readAsString();
-          } else if (fileName == 'tags') {
-            tags = (await entity.readAsString()).split(',').map((e) => e.trim()).toList();
-          }
-        }
-      }
-    } catch (_) {}
-
-    return (sinopsis, tags);
-  }
-  
-  //!+
 }
