@@ -21,8 +21,8 @@ class ConfigController extends GetxController {
   }
 
 
-
-  ///+ Carga la configuración desde el archivo config.json o crea uno por defecto si no existe.
+  //+ Cargar configuración
+  /// Carga la configuración desde el archivo config.json o crea uno por defecto si no existe.
   Future<void> loadConfiguration() async {
     try {
 
@@ -55,7 +55,8 @@ class ConfigController extends GetxController {
 
 
 
-  ///+ Permite al usuario seleccionar la carpeta raíz de Kaleydo.
+  //+ Seleccionar Carpeta Raíz
+  /// Permite al usuario seleccionar la carpeta raíz de Kaleydo.
   Future<void> selectRootDirectory() async {
     
     //: Abrir el selector de carpetas para que el usuario elija la carpeta raíz de Kaleydo.
@@ -85,7 +86,8 @@ class ConfigController extends GetxController {
 
 
 
-  ///+ Guarda la configuración actual en el archivo config.json.
+  //+ Guardar Configuración
+  /// Guarda la configuración actual en el archivo config.json.
   Future<void> _saveConfiguration(ConfigModel newConfig) async {
     try {
       if (!await _configFile.parent.exists()) {
@@ -104,7 +106,8 @@ class ConfigController extends GetxController {
 
 
 
-  ///+ Valida si la carpeta raíz de Kaleydo existe y actualiza el estado correspondiente.
+  //+ Validar Carpeta Raíz
+  /// Valida si la carpeta raíz de Kaleydo existe y actualiza el estado correspondiente.
   void _validateRootDirectory() {
     final path = config.value.rootFolderPath;
     if (path.isEmpty) {

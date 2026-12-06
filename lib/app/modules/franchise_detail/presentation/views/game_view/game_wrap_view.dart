@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/data/models/franchise_model.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/widgets/components.index.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/game_view/game_card/small_game_card.dart';
-import 'package:kaleydo/app/shared/shared_widgets.index.dart';
 
 class GameWrapView extends StatelessWidget {
   final List<FranchiseItemModel> items;

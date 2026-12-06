@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
 
+/// Indicador que se muestra mientras se reanuda la última página leída en el visor de desplazamiento.
 class ResumingIndicator extends StatelessWidget {
    
   const ResumingIndicator({super.key});

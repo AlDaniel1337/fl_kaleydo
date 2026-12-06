@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:kaleydo/app/config/theme/app_colors.dart';
 import 'package:kaleydo/app/modules/create_folder/presentation/widgets/create_folder_button.dart';
+import 'package:kaleydo/app/modules/home/controllers/home_controller.dart';
 import 'package:kaleydo/app/modules/home/views/widgets/header/components/tab_button.dart';
 import 'package:kaleydo/app/modules/home/views/widgets/storage_inspector_dialog/storage_inspector_dialog.dart';
-import 'components/header_title.dart';
+import 'package:kaleydo/app/modules/settings/presentation/widgets/show_config_modal_btn.dart';
 import 'components/global_search_bar.dart';
-import 'package:kaleydo/app/config/theme/app_colors.dart';
-import 'package:kaleydo/app/modules/home/controllers/home_controller.dart';
-import 'package:kaleydo/app/modules/settings/controllers/config_controller.dart';
+import 'components/header_title.dart';
 
 /// Widget que representa el encabezado de la aplicación Kaleydo. Contiene el título, el selector de pestañas, la barra de búsqueda y los botones de acción.
 class KaleydoHeader extends GetView<HomeController> {
@@ -18,7 +18,6 @@ class KaleydoHeader extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    final configController = Get.find<ConfigController>();
 
     return Container(
       height: 70,
@@ -66,19 +65,8 @@ class KaleydoHeader extends GetView<HomeController> {
             onPressed: controller.scanLibrary,
           ),
 
-          //: Botón Abrir Carpeta Raíz
-          IconButton(
-            icon: const Icon(Icons.folder_open_rounded, color: AppColors.textSecondary),
-            tooltip: 'Abrir Carpeta Raíz',
-            onPressed: configController.selectRootDirectory,
-          ),
-
           //: Ajustes
-          IconButton(
-            icon: const Icon(Icons.settings_outlined, color: AppColors.textSecondary),
-            tooltip: 'Configuración',
-            onPressed: () {},
-          ),
+          ShowConfigModalBtn(),
 
           IconButton(
             icon: const Icon(Icons.storage_rounded, color: Colors.white70),

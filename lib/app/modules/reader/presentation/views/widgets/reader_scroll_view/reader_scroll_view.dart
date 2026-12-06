@@ -19,12 +19,14 @@ class ReaderScrollView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        //: Capa inferior: El contenido desplazable
+
+        //: Contenido desplazable (todas las páginas del cómic/manga)
         SingleChildScrollView(
           controller: controller.scrollController,
           padding: EdgeInsets.zero,
           child: Column(
             children: controller.imagePaths.asMap().entries.map((entry) {
+
               final index = entry.key;
               final imagePath = entry.value;
 
@@ -53,7 +55,8 @@ class ReaderScrollView extends StatelessWidget {
           ),
         ),
 
-        //: Capa superior: El indicador flotante (cubre toda la vista y bloquea toques accidentales)
+        //: Indicador flotante 
+        // cubre toda la vista y bloquea toques accidentales
         Obx( () => controller.isLoadingPosition.value
           ? const ResumingIndicator()
           : const SizedBox.shrink(),

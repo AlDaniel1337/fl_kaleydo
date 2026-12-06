@@ -156,7 +156,11 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
                         controller.mangaChapters, index);
                   },
                 )
-              : BookListView(
+              : _MediaTabContainer(
+                  tab: tab,
+                  controller: controller,
+                  showContinueBanner: true,
+                  child: BookListView(
                   items: paginatedChapters,
                   onTap: (index) {
                     controller.openReaderForChapter(
@@ -164,6 +168,7 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
                   },
                   isBook: false,
                 ),
+              ),
           ),
         ],
       );
@@ -199,10 +204,17 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
     if (tab == FranchiseMediaType.anime) {
       final episodes = controller.filteredAnimeEpisodes;
 
-      return _AnimeVideoOption(
+      return _MediaTabContainer(
         tab: tab,
-        controller: controller, 
-        episodes: episodes
+        controller: controller,
+        showContinueBanner: true,
+        child: VideoListView(
+          controller: controller.animeController.animeScrollController,
+          episodes: episodes,
+          onEpisodeTap: (idx) {
+            controller.openPlayerForEpisode(controller.filteredAnimeEpisodes, idx);
+          },
+        ),
       );
     }
 
@@ -231,44 +243,46 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
   //!+
 }
 
-class _AnimeVideoOption extends StatelessWidget {
-  const _AnimeVideoOption({
+
+
+class _MediaTabContainer extends StatelessWidget {
+  const _MediaTabContainer({
     required this.controller,
-    required this.episodes,
     required this.tab,
+    required this.child,
+    this.showContinueBanner = true,
   });
 
   final FranchiseDetailController controller;
-  final List<FranchiseItemModel> episodes;
   final FranchiseMediaType tab;
+  final Widget child;
+  final bool showContinueBanner;
 
   @override
   Widget build(BuildContext context) {
-
-    String path = controller.mediaItem.path;
+    final String path = controller.mediaItem.path;
 
     return FutureBuilder<(String, List<String>)>(
       future: controller.getSinopsisAndTags(path, tab),
       builder: (context, snapshot) {
-        final (String sinopsisOrDescription, List<String> tags) = snapshot.data ?? ('', []);
+        final (String sinopsisOrDescription, List<String> tags) =
+            snapshot.data ?? ('', []);
 
-        return VideoListView(
-          controller: controller.animeController.animeScrollController,
-          episodes: episodes,
-          onEpisodeTap: (idx) {
-            controller.openPlayerForEpisode(
-              controller.filteredAnimeEpisodes, idx
-            );
-          },
+        return ViewLayout(
           imagePath: controller.mediaItem.coverPath,
-          continueWidget: _buildResumeBanner(controller: controller),
-          sinopsisOrDescription: sinopsisOrDescription == '' ? null : sinopsisOrDescription,
+          continueWidget: showContinueBanner
+              ? _buildResumeBanner(controller: controller)
+              : null,
+          sinopsisOrDescription:
+              sinopsisOrDescription.isEmpty ? null : sinopsisOrDescription,
           tags: tags.isEmpty ? null : tags,
+          wrapperWidget: child,
         );
       },
     );
   }
 }
+
 
 void _openGalleryModal({
   required BuildContext context,

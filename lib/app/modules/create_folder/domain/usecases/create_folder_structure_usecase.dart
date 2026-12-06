@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:kaleydo/app/core/constants/valid_folder_names_constants.dart';
 import 'package:kaleydo/app/modules/create_folder/domain/entities/folder_option.dart';
 
 import '../repositories/folder_repository.dart';
@@ -23,12 +24,8 @@ class CreateFolderStructureUseCase {
       throw Exception(errorMessage);
     }
 
-    //: Paths
+    //: Root path
     final rootDirPath   = '$parentPath/$rootName';
-    final extraDirPath  = '$rootDirPath/extra';
-    final cgsDirPath    = '$extraDirPath/cgs';
-    final imagesDirPath = '$extraDirPath/imagenes';
-    final infoFilePath  = '$extraDirPath/info.txt';
 
     //: Crear la carpeta raíz si no existe
     if (!await repository.directoryExists(rootDirPath)) {
@@ -38,46 +35,106 @@ class CreateFolderStructureUseCase {
     //: Crear las subcarpetas dentro de la carpeta raíz si no existen
     for (final subfolder in subfolderNames) {
 
-      final subDirPath = '$rootDirPath/${subfolder.name}';      
+      final subDirPath = '$rootDirPath/${subfolder.name}';
+      final extraSubDirPath = '$subDirPath/extra';
+
       if (!await repository.directoryExists(subDirPath)) {
         await repository.createDirectory(subDirPath);
           
-          //: Crear la carpeta "extra" si no existe
-          // Juntar todas las opciones de subcarpetas dentro de "extra"
-          if (!await repository.directoryExists(extraDirPath)) {
-            await repository.createDirectory(extraDirPath);
-            
-            //: Crear la carpeta "cgs" dentro de "extra" si la opción está activada
-            if (extraFolderOptions.any((opt) => opt.name == 'CGs' && opt.isSelected) && !await repository.directoryExists(cgsDirPath)) {
-              if (!await repository.directoryExists(cgsDirPath)) {
-                await repository.createDirectory(cgsDirPath);
-              }
-            }
-            
-            //: Crear la carpeta "images" dentro de "extra" si la opción está activada
-            if (extraFolderOptions.any((opt) => opt.name == 'Imagenes' && opt.isSelected) && !await repository.directoryExists(imagesDirPath)) {
-              await repository.createDirectory(imagesDirPath);
-            }
-
-            //: Crear archivo "info.txt" dentro de "extra" si no existe
-            if (!await repository.fileExists(infoFilePath)) {
-              await repository.createFile(infoFilePath);
-            }
-
-            //: Agrega la información inicial al archivo "info.txt"
-            if (await repository.fileExists(infoFilePath)) {
-              final file = File(infoFilePath);
-              await file.writeAsString(
-                '$folderDetails\n'
-                '---\n'
-                '$folderTags',
-              mode: FileMode.write
-              );
-            }
+        //: Crear la carpeta "extra" si no existe
+        // Juntar todas las opciones de subcarpetas dentro de "extra"
+        if (!await repository.directoryExists(extraSubDirPath)) {
+          await repository.createDirectory(extraSubDirPath);
           
+          await createCgsFolder(
+            subfolderName: subfolder.name,
+            extraSubDirPath: extraSubDirPath,
+            extraFolderOptions: extraFolderOptions,
+          );
           
+          await createImagesFolder(
+            subfolderName: subfolder.name,
+            extraSubDirPath: extraSubDirPath,
+            extraFolderOptions: extraFolderOptions,
+          );
+
+          await createInfoArchive(
+            path: '$extraSubDirPath/info.txt',
+            details: folderDetails,
+            tags: folderTags,
+          );
         }
       }
+    }
+  }
+
+
+
+  /// Crear la carpeta "cgs" dentro de "extra" si:
+  /// - La opción está activada
+  /// - Se trata de la subcarpeta "Novela(s) Visual(es)" dentro de "extra"
+  Future<void> createCgsFolder({
+    required String subfolderName,
+    required String extraSubDirPath,
+    required List<FolderOption> extraFolderOptions,
+  }) async {
+
+
+    final lowerSubfolderName = subfolderName.toLowerCase();
+    if (ValidFolderNamesConstants.validVisualNovelsFolders.contains(lowerSubfolderName)) {
+
+      final cgsSubDirPath = '$extraSubDirPath/cgs';
+      if (extraFolderOptions.any((opt) => opt.name == 'CGs' && opt.isSelected) && !await repository.directoryExists(cgsSubDirPath)) {
+        await repository.createDirectory(cgsSubDirPath);
+      }
+      
+    }
+  }
+  
+  
+  
+  /// Crear la carpeta "images" dentro de "extra" si:
+  /// - La opción está activada
+  /// - Se trata de la subcarpeta "Juegos" dentro de "extra"
+  Future<void> createImagesFolder({
+    required String subfolderName,
+    required String extraSubDirPath,
+    required List<FolderOption> extraFolderOptions,
+  }) async {
+    final lowerSubfolderName = subfolderName.toLowerCase();
+    if (ValidFolderNamesConstants.validGamesFolders.contains(lowerSubfolderName)) {
+
+      final imagesSubDirPath = '$extraSubDirPath/imagenes';
+      if (extraFolderOptions.any((opt) => opt.name == 'Imagenes' && opt.isSelected) && 
+          !await repository.directoryExists(imagesSubDirPath)) {
+        await repository.createDirectory(imagesSubDirPath);
+      }
+
+    }
+  }
+
+
+
+  /// Crear archivo "info.txt" dentro de "extra" si no existe
+  Future<void> createInfoArchive({
+    required String path,
+    required String details,
+    required String tags,
+  }) async {
+
+    if (!await repository.fileExists(path)) {
+      await repository.createFile(path);
+    }
+
+    //: Agrega la información inicial al archivo "info.txt"
+    if (await repository.fileExists(path)) {
+      final file = File(path);
+      await file.writeAsString(
+        '$details\n'
+        '---\n'
+        '$tags',
+      mode: FileMode.write
+      );
     }
   }
 
@@ -97,4 +154,5 @@ class CreateFolderStructureUseCase {
 
     return (true, 'Nombre válido');
   }
+
 }

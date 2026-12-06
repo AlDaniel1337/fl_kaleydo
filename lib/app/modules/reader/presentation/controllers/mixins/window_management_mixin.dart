@@ -38,21 +38,25 @@ mixin WindowManagementMixin on GetxController {
   Future<void> setWindowWidth(double width) async {
     currentWindowWidth.value = width;
     _isTooSmall.value = width < minComunSize;
+
     storage.setReaderWidth(width);
     storage.setReaderIsTooSmall(_isTooSmall.value);
+
     await _applyWindowSize(width);
   }
 
   /// Aplica el tamaño de ventana especificado en plataformas de escritorio, centrando la ventana y limitando su ancho al área de trabajo disponible.
   Future<void> _applyWindowSize(double targetWidth) async {
+
+    // Comprobamos si estamos en una plataforma de escritorio
     if (!GetPlatform.isDesktop) return;
 
+    // Obtenemos los límites actuales de la ventana
     final Rect currentBounds = await windowManager.getBounds();
 
     // Obtenemos la pantalla principal como respaldo y la lista de pantallas
     final Display primaryDisplay = await screenRetriever.getPrimaryDisplay();
     final List<Display> displays = await screenRetriever.getAllDisplays();
-    
     Display currentDisplay = primaryDisplay;
 
     // Identificamos en qué pantalla se encuentra el centro actual de la ventana
@@ -112,10 +116,11 @@ mixin WindowManagementMixin on GetxController {
   /// Cambia el ancho de la ventana del lector en función del valor actual y las opciones disponibles.
   void changeWindowWidth(bool increase) {
 
+    // Obtenemos el índice actual del ancho de ventana en la lista de opciones disponibles.
     final currentIndex = windowWidthOptions.keys.toList().indexOf(currentWindowWidth.value);
-
+    
+    // Verificamos si el índice actual es válido y si se puede aumentar o disminuir según el parámetro `increase`.
     if (currentIndex == -1) return;
-
     if (currentIndex == 0 && !increase) return;
     if (currentIndex == windowWidthOptions.length - 1 && increase) return;
 

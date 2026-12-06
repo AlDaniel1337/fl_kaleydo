@@ -9,7 +9,6 @@ export 'models/sidebar_category_model.dart';
 export './providers/scanner_provider.dart';
 
 //: Servicios
-export './services/window_service.dart';
 
 //: Servicios de almacenamiento local
 export './services/local_storage_service/library_state_service.dart';
