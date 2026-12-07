@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
-import 'package:kaleydo/app/modules/create_folder/presentation/widgets/edit_folder_data_button.dart';
+import 'package:kaleydo/app/modules/create_folder/presentation/widgets/edit_folder/edit_folder_data_button.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/widgets/header_banner/media_action_buttons.dart';
 
 class HeaderBanner extends StatelessWidget {
