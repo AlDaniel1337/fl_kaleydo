@@ -121,7 +121,7 @@ class _EditFolderDataDialogState extends State<EditFolderDataDialog> {
       final selectedNames = _subfolderOptions.where((opt) => opt.isSelected).toList();
       await widget.editFolderDataUseCase(
         folderPath: widget.parentDirectoryPath,
-        // subfolderNames: selectedNames,
+        subfolderNames: selectedNames,
         folderDetails: _detailsController.text,
         folderTags: _tagsController.text,
         extraFolderOptions: _extraFolderOptions,

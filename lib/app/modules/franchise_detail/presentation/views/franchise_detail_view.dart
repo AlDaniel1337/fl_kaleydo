@@ -59,7 +59,7 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
       onBackPressed: () => Get.back(),
       onRefresh: () => controller.refreshFranchiseContent(),
       itemPath: controller.mediaItem.path,
-      subfolderName: controller.gameController.selectedGameItem?.path ?? '',
+      subfolderName: controller.mediaItem.title,
       title: title,
       onOpenFolder: () => controller.openFranchiseFolder(controller.mediaItem.path),
     );

@@ -28,6 +28,7 @@ class HeaderBanner extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
+
     return Stack(
       children: [
 
@@ -101,8 +102,9 @@ class HeaderBanner extends StatelessWidget {
         Positioned(
           top: 16,
           right: 110, 
-          child: CreateSubFolderButton(
-            currentDirectoryPath: subfolderName,
+          child: EditFolderButton(
+            currentDirectoryPath: itemPath,
+            onUpdated: onEditFranchiseInfo,
           ),
         ),
 
