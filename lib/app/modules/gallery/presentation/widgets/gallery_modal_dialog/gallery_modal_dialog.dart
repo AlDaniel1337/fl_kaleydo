@@ -1,12 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:kaleydo/app/shared/widgets/dialogs/gallery_modal_dialog/components/image_tile.dart';
+import 'package:kaleydo/app/modules/gallery/presentation/widgets/gallery_modal_dialog/components/image_tile.dart';
 
 /// Widget que muestra un diálogo modal con una galería de imágenes.
 class GalleryModalDialog extends StatefulWidget {
 
   final List<String> imageUrls;
+  final bool useMangaMode;
 
-  const GalleryModalDialog({super.key, required this.imageUrls});
+  const GalleryModalDialog({
+    super.key, 
+    required this.imageUrls, 
+    this.useMangaMode = false
+  });
 
   @override
   State<GalleryModalDialog> createState() => _GalleryModalDialogState();
@@ -64,8 +69,8 @@ class _GalleryModalDialogState extends State<GalleryModalDialog> {
                 child: GridView.builder(
                   controller: _scrollController,
                   padding: const EdgeInsets.all(8),
-                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 200,
+                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: widget.useMangaMode ? 300 : 200,
                     childAspectRatio: 1,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,

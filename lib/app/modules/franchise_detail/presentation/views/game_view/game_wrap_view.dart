@@ -81,14 +81,14 @@ class _GameImagesGallery extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: 5,
+      spacing: 8,
       runSpacing: 5,
       children: images.map((imagePath) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: Image.file(
             File(imagePath),
-            width: 200,
+            width: 235,
             height: 150,
             fit: BoxFit.cover,
             cacheWidth: 400,

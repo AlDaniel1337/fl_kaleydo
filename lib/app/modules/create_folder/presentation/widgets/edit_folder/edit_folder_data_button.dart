@@ -46,15 +46,17 @@ class _EditFolderButtonState extends State<EditFolderButton> {
   Future<void> _handleEditPressed() async {
     setState(() => _isLoading = true);
 
+    print('Handling edit pressed for folder: ${widget.currentDirectoryPath}');
+
     try {
-      // 1. Leer los datos actuales (info.txt y carpetas existentes)
+      // Leer los datos actuales (info.txt y carpetas existentes)
       final initialData = await _getDataUseCase(widget.currentDirectoryPath);
       if (!mounted) return;
 
       // Soporta separadores '/' y '\' al extraer el nombre de la carpeta
       final currentFolderName = widget.currentDirectoryPath.split(RegExp(r'[/\\]')).last;
 
-      // 2. Abrir el diálogo con los datos precargados
+      // Abrir el diálogo con los datos precargados
       final result = await showDialog<bool>(
         context: context,
         builder: (context) => EditFolderDataDialog(
@@ -68,7 +70,7 @@ class _EditFolderButtonState extends State<EditFolderButton> {
         ),
       );
 
-      // 3. Notificar si se guardaron cambios
+      // Notificar si se guardaron cambios
       if (result == true && mounted) {
         widget.onUpdated?.call();
         ScaffoldMessenger.of(context).showSnackBar(

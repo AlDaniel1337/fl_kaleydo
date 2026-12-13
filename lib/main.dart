@@ -20,7 +20,6 @@ void main() async {
   await Get.putAsync<CourseStorageService>(() => CourseStorageService().init());
   await Get.putAsync<CourseNotesService>(()   => CourseNotesService().init());
   
-
   //: Inicializa los binarios nativos de libmpv
   MediaKit.ensureInitialized();
   
@@ -37,6 +36,7 @@ void main() async {
   //: Configuración de la ventana
   windowManager.waitUntilReadyToShow(windowOptions, () async {
     await windowManager.setTitleBarStyle(TitleBarStyle.normal);
+    await windowManager.maximize();
     await windowManager.show();
     await windowManager.focus();
   });

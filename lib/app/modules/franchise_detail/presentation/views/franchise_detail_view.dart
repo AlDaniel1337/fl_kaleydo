@@ -1,11 +1,12 @@
 import 'dart:io';
+import 'package:kaleydo/app/modules/gallery/presentation/views/gallery_modal_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:kaleydo/app/config/theme/app_colors.dart';
 import 'package:kaleydo/app/data/models/franchise_model.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/controllers/franchise_detail_controller.dart';
 import 'package:kaleydo/app/modules/franchise_detail/presentation/views/widgets/components.index.dart';
-import 'package:kaleydo/app/shared/widgets/dialogs/gallery_modal_dialog/gallery_modal_dialog.dart';
+import 'package:kaleydo/app/modules/gallery/presentation/widgets/gallery_modal_dialog/gallery_modal_dialog.dart';
 
 class FranchiseDetailView extends GetView<FranchiseDetailController> {
   static const String route = "/franchise-detail";
@@ -126,7 +127,7 @@ class FranchiseDetailView extends GetView<FranchiseDetailController> {
         selectedGameItemInfo: controller.gameController.selectedGameItemInfo.value,
         selectedGameItemTags: controller.gameController.selectedGameItemTags,
         selectedGameItemImages: controller.gameController.randomSelectedGameItemImages,
-        onShowCGsGallery: () => _openGalleryModal(
+        onShowCGsGallery: () => openGalleryModal(
           context: context, 
           imageUrls: controller.gameController.selectedGameItemImages,
         ),
@@ -283,18 +284,6 @@ class _MediaTabContainer extends StatelessWidget {
   }
 }
 
-
-void _openGalleryModal({
-  required BuildContext context,
-  required List<String> imageUrls,
-}) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return GalleryModalDialog(imageUrls: imageUrls);
-    },
-  );
-}
 
 
 /// Banner para reanudar el último progreso guardado

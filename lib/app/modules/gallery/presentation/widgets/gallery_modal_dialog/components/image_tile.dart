@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:kaleydo/app/shared/widgets/dialogs/gallery_modal_dialog/components/image_detail_view.dart';
+import 'package:kaleydo/app/modules/gallery/presentation/widgets/gallery_modal_dialog/components/image_detail_view.dart';
 
 
 /// Widget que representa una miniatura de imagen en la galería. 
@@ -58,7 +58,6 @@ class ImageTile extends StatelessWidget {
                     width: 200,
                     height: 150,
                     fit: BoxFit.cover,
-                    cacheWidth: 400,
                   ),
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:kaleydo/app/modules/gallery/presentation/views/gallery_modal_view.dart';
 import 'package:kaleydo/app/shared/widgets/hover_zoom.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
@@ -42,12 +43,12 @@ class BookGridItem extends StatelessWidget {
           border: Border.all(color: AppColors.cardBorder),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Stack(
+          alignment: AlignmentDirectional.bottomStart,
           children: [
             
             //: Imagen de la primera página como miniatura
-            Expanded(
+            Positioned.fill(
               child: ClipRRect( // Opcional: Evita que la imagen se salga del espacio reservado al ampliarse
                 child: HoverZoom(
                   scale: 1.1, // Ajusta qué tanto quieres que se amplíe (ej. 1.1 = 10%)
@@ -66,17 +67,48 @@ class BookGridItem extends StatelessWidget {
             ),
     
             //: Título del capítulo
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: AppColors.cardBackground,
-              child: Text(
-                chapter.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+            Positioned(
+              left: -1,
+              right: -1,
+              bottom: -1,
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                color: AppColors.cardBackground,
+                child: Text(
+                  chapter.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+
+            //: Abrir en modo galería
+            Positioned(
+              top: 8,
+              right: 8,
+              child: Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  shape: BoxShape.circle,
+                ),
+                child: IconButton(
+                  tooltip: 'Abrir en modo galería',
+                  icon: const Icon(Icons.photo_library, size: 16),
+                  color: Colors.white70,
+                  onPressed: () {
+                    openGalleryModal(
+                      context: context,
+                      imageUrls: chapter.pagePaths,
+                      useMangaMode: true,
+                    );
+                  },
                 ),
               ),
             ),
